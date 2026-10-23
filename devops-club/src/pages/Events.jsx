@@ -4,6 +4,7 @@ import { React, useState, useRef, useEffect, useMemo, useCallback } from 'react'
 import { getEventsListing, getEventById, registerForEvent, getCachedEventsListing, registerEventsUpdateCallback, unregisterEventsUpdateCallback } from '../db/neonService';
 // Filter icon hata diya gaya hai
 import { Calendar, Clock, MapPin, Globe, X, ArrowLeft, Download, Search, UserCheck } from 'lucide-react';
+import BrochuresSection from '../components/BrochureViewer';
 
 // --- Helper Components & Constants ---
 const UserIcon = () => (
@@ -431,6 +432,7 @@ const RegistrationForm = ({ event, onClose }) => {
     );
 };
 
+
 // --- Child Components for Displaying Events --- (No Changes)
 const EventCard = ({ event, onRegister }) => (
     <div className="bg-white rounded-2xl shadow-xl flex flex-col transition-transform duration-300 hover:-translate-y-2 hover:shadow-2xl"><img src={event.posterUrl} alt={event.name} className="w-full h-48 object-cover rounded-t-2xl" loading="eager" decoding="async" onError={(e) => { e.target.src = 'https://placehold.co/600x400/2a3f54/f97316?text=Event'; }} /><div className="p-6 flex flex-col flex-grow"><h3 className="text-xl font-bold text-orange-500 mb-2">{event.name}</h3><div className="border-t border-slate-200 pt-4 space-y-2 text-sm text-slate-500"><p className="flex items-center"><Calendar className="w-4 h-4 mr-2 text-blue-500" /> {new Date(event.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>{event.time && <p className="flex items-center"><Clock className="w-4 h-4 mr-2 text-blue-500" /> {event.time}</p>}<p className="flex items-center">{event.mode === 'Offline' ? <MapPin className="w-4 h-4 mr-2 text-blue-500" /> : <Globe className="w-4 h-4 mr-2 text-blue-500" />} {event.location}</p></div><div className="mt-auto pt-6 text-center"><button onClick={onRegister} className="inline-block bg-blue-500 text-white font-bold py-2 px-6 rounded-full hover:bg-blue-600 transition-colors duration-300 shadow-lg">Register Now</button></div></div></div>
@@ -556,6 +558,8 @@ const MainEventsView = ({ upcomingEvents, pastEvents, onRegister, onViewMore, on
                 <p className="font-semibold">No events match your current filters. Try adjusting your search.</p>
              </div>
         )}
+
+        <BrochuresSection />
 
         <h2 className="text-4xl font-extrabold text-[#2a3f54] drop-shadow-lg mb-12">Upcoming Events & Workshops</h2>
         {upcomingEvents.length > 0 ? (

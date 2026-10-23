@@ -30,7 +30,7 @@ export default function Navbar() {
   ];
 
   return (
-    <div className="w-full shadow-md sticky top-0 z-50">
+    <div id="main-navbar" className="w-full shadow-md sticky top-0 z-50">
       <div className="bg-[#2c3e50] text-white text-sm font-medium overflow-hidden relative h-10">
         <div className="absolute whitespace-nowrap animate-marquee flex gap-16 items-center h-full">
           <span>
