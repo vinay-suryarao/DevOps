@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, Link, useLocation } from "react-router-dom";
 import logo from "../assets/logo.png";
-import { ShieldCheck, Menu, X } from 'lucide-react';
-import { getEventsListing } from '../db/neonService';
+import { ShieldCheck, Menu, X } from "lucide-react";
+import { getEventsListing } from "../db/neonService";
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { pathname } = useLocation();
 
   // Silently pre-warm events in memory & IndexedDB 600ms after app mounts
   useEffect(() => {
@@ -14,6 +15,26 @@ export default function Navbar() {
     }, 600);
     return () => clearTimeout(timer);
   }, []);
+
+  // Close mobile drawer on route change
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [pathname]);
+
+  // Close drawer on Escape and lock body scroll when open
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const handleKey = (e) => {
+      if (e.key === "Escape") setIsMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", handleKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isMenuOpen]);
 
   // Prefetch events data on hover as well for immediate responsiveness
   const handleEventsPrefetch = () => {
@@ -30,112 +51,157 @@ export default function Navbar() {
   ];
 
   return (
-    <div id="main-navbar" className="w-full shadow-md sticky top-0 z-50">
-      <div className="bg-[#2c3e50] text-white text-sm font-medium overflow-hidden relative h-10">
-        <div className="absolute whitespace-nowrap animate-marquee flex gap-16 items-center h-full">
-          <span>
-            DevOps: Where innovation meets automation, and collaboration fuels
-            transformation. Join the DevOps Club—code, deploy, and succeed
-            together!
-          </span>
-          <span>
-            DevOps: Where innovation meets automation, and collaboration fuels
-            transformation. Join the DevOps Club—code, deploy, and succeed
-            together!
-          </span>
-        </div>
-      </div>
+    <header
+      id="main-navbar"
+      className="w-full sticky top-0 z-sticky bg-bg/95 backdrop-blur-md border-b border-line"
+    >
+      <div className="container-shell flex items-center justify-between h-20 py-2">
+        {/* Brand Area (Left) */}
+        <Link
+          to="/"
+          className="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded-control shrink-0"
+        >
+          <img
+            src={logo}
+            alt="APSIT DevOps Space Logo"
+            className="h-12 sm:h-14 w-auto object-contain"
+          />
+          <div className="flex flex-col">
+            <span className="font-display font-extrabold text-lg sm:text-xl uppercase tracking-tight text-ink leading-none">
+              APSIT DevOps Club
+            </span>
+            <span className="font-body text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-muted mt-1 hidden sm:block">
+              Dept. of IT · APSIT
+            </span>
+          </div>
+        </Link>
 
-      <div className="bg-white flex items-center justify-between px-4 sm:px-7 py-1 relative">
-        <div className="flex items-center gap-4">
-          <img src={logo} alt="DevOps Club Logo" className="h-16 sm:h-20 w-auto" />
-          <h1 className="text-xl sm:text-3xl font-semibold text-primary">
-            APSIT DevOps Club
-          </h1>
-        </div>
-
-        {/* --- Desktop Navigation --- */}
-        {/* 4. Yeh navigation bade screens (md se upar) par hi dikhega */}
-        <nav className="hidden md:flex items-center gap-6 font-semibold text-primary">
+        {/* Desktop Navigation Links (Center) */}
+        <nav
+          aria-label="Primary Navigation"
+          className="hidden lg:flex items-center gap-7"
+        >
           {navLinks.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
               onMouseEnter={link.onMouseEnter}
               className={({ isActive }) =>
-                `transition-colors duration-300 ${
+                `relative py-2 font-body font-semibold text-xs uppercase tracking-[0.16em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm ${
                   isActive
-                    ? "text-orange-500 underline underline-offset-4"
-                    : "hover:text-orange-400"
-                }`
+                    ? "text-accent after:scale-x-100"
+                    : "text-ink-muted hover:text-ink after:scale-x-0 hover:after:scale-x-100"
+                } after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-full after:bg-accent after:origin-left after:transition-transform after:duration-200`
               }
             >
               {link.text}
             </NavLink>
           ))}
+        </nav>
+
+        {/* Desktop Right CTA + Mobile Toggle */}
+        <div className="flex items-center gap-3">
           <NavLink
             to="/admin"
             className={({ isActive }) =>
-              `text-white px-4 py-2 rounded-lg transition-colors duration-300 flex items-center gap-2 text-sm ${
+              `hidden lg:inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-body font-semibold text-xs uppercase tracking-[0.12em] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
                 isActive
-                  ? "bg-orange-700 ring-2 ring-orange-400"
-                  : "bg-orange-600 hover:bg-orange-700"
+                  ? "bg-accent-strong text-on-accent ring-2 ring-accent-bright"
+                  : "bg-accent text-on-accent hover:bg-accent-strong shadow-navy-sm"
               }`
             }
           >
-            <ShieldCheck size={18} />
+            <ShieldCheck size={16} aria-hidden="true" />
             <span>Admin</span>
           </NavLink>
-        </nav>
 
-        {/* --- Mobile Menu Button --- */}
-        {/* 5. Yeh button sirf chhote screens par dikhega */}
-        <div className="md:hidden">
-          <button onClick={() => setIsMenuOpen(!isMenuOpen)}>
-            {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
+          <button
+            type="button"
+            onClick={() => setIsMenuOpen((prev) => !prev)}
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-nav-drawer"
+            className="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-ink hover:bg-accent hover:text-on-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
-        
-        {/* --- Mobile Menu Dropdown --- */}
-        {/* 6. Jab 'isMenuOpen' true hoga, tab yeh menu dikhega */}
-        {isMenuOpen && (
-          <div className="absolute top-full left-0 w-full bg-white shadow-lg md:hidden">
-            <nav className="flex flex-col p-4">
-              {navLinks.map((link) => (
+      </div>
+
+      {/* Full-Screen White Mobile Drawer */}
+      {isMenuOpen && (
+        <div
+          id="mobile-nav-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile Navigation"
+          className="fixed inset-0 z-drawer bg-bg flex flex-col justify-between p-6 sm:p-8 lg:hidden animate-fade-in overflow-y-auto"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setIsMenuOpen(false);
+          }}
+        >
+          <div>
+            <div className="flex items-center justify-between pb-6 border-b border-line">
+              <div className="flex items-center gap-3">
+                <img
+                  src={logo}
+                  alt="APSIT DevOps Club"
+                  className="h-11 w-auto"
+                />
+                <span className="font-display font-extrabold text-lg uppercase tracking-tight text-ink">
+                  APSIT DevOps Club
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsMenuOpen(false)}
+                aria-label="Close navigation drawer"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-ink hover:bg-accent hover:text-on-accent transition-colors"
+              >
+                <X size={22} />
+              </button>
+            </div>
+
+            <nav className="flex flex-col gap-2 py-8" aria-label="Mobile Navigation Links">
+              {navLinks.map((link, index) => (
                 <NavLink
                   key={link.to}
                   to={link.to}
+                  onClick={() => setIsMenuOpen(false)}
                   className={({ isActive }) =>
-                    `py-3 px-4 rounded-lg text-lg transition-colors duration-200 ${
+                    `min-h-[48px] flex items-center justify-between px-4 py-3 rounded-card transition-colors ${
                       isActive
-                        ? "bg-orange-100 text-orange-600 font-bold"
-                        : "hover:bg-slate-100"
+                        ? "bg-accent-soft text-accent"
+                        : "text-ink hover:bg-surface"
                     }`
                   }
-                  // Link pe click karne par menu close ho jayega
-                  onClick={() => setIsMenuOpen(false)}
                 >
-                  {link.text}
+                  <span className="text-display text-3xl sm:text-4xl">
+                    {link.text}
+                  </span>
+                  <span className="font-display font-bold text-sm text-ink-muted">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
                 </NavLink>
               ))}
-              <NavLink
-                to="/admin"
-                className={({ isActive }) =>
-                  `mt-4 text-white py-3 px-4 rounded-lg transition-colors duration-300 flex items-center justify-center gap-2 text-base ${
-                    isActive
-                      ? "bg-orange-700 ring-2 ring-orange-400"
-                      : "bg-orange-600 hover:bg-orange-700"
-                  }`
-                }
-                onClick={() => setIsMenuOpen(false)}
-              >
-                <ShieldCheck size={18} />
-                <span>Admin</span>
-              </NavLink>
             </nav>
           </div>
-        )}
-      </div>
-    </div>
+
+          <div className="pt-6 border-t border-line space-y-4">
+            <NavLink
+              to="/admin"
+              onClick={() => setIsMenuOpen(false)}
+              className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full bg-accent text-on-accent px-6 py-3.5 font-body font-semibold text-xs uppercase tracking-[0.14em] hover:bg-accent-strong transition-colors"
+            >
+              <ShieldCheck size={18} aria-hidden="true" />
+              <span>Admin</span>
+            </NavLink>
+            <p className="text-tagline text-xs text-center text-ink-muted">
+              A. P. Shah Institute of Technology · Department of IT
+            </p>
+          </div>
+        </div>
+      )}
+    </header>
   );
 }

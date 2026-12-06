@@ -1,0 +1,118 @@
+.wordmark {
+  --ink-wm: var(--ink, #0a1a3f);
+  --blue-wm: var(--accent-bright, #2f5bff);
+  --base-fill-wm: var(--bg, #ffffff);
+  display: block;
+  width: 100%;
+  padding: 2rem 0 1.25rem;
+  text-align: center;
+  font-family: var(--font-display, "Outfit", sans-serif);
+  font-weight: 800;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.wm-main {
+  display: block;
+  font-size: clamp(3.75rem, 17.5vw, 19rem);
+  line-height: 0.85;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.wm-dev,
+.wm-ops {
+  color: var(--base-fill-wm);
+  paint-order: stroke fill;
+  -webkit-text-stroke: 3px;
+  transition: color 0.6s ease, -webkit-text-stroke-color 0.6s ease;
+}
+
+.wm-dev {
+  -webkit-text-stroke-color: rgba(10, 26, 63, 0.35);
+}
+
+.wm-ops {
+  -webkit-text-stroke-color: rgba(47, 91, 255, 0.7);
+}
+
+.wordmark:hover .wm-dev {
+  color: var(--ink-wm);
+  -webkit-text-stroke-color: var(--ink-wm);
+}
+
+.wordmark:hover .wm-ops {
+  color: var(--blue-wm);
+  -webkit-text-stroke-color: var(--blue-wm);
+}
+
+.wm-sub {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+  font-size: clamp(1rem, 4vw, 4.25rem);
+  letter-spacing: 0.45em;
+  color: var(--ink-wm);
+  transition: color 0.6s ease;
+}
+
+.wm-sub i {
+  flex: 1;
+  height: 1px;
+  background: rgba(10, 26, 63, 0.25);
+}
+
+.wm-sub b {
+  font-weight: 800;
+  padding-left: 0.45em;
+}
+
+.wordmark:hover .wm-sub {
+  color: var(--blue-wm);
+}
+
+/* Navy Footer Variant */
+.wordmark--navy {
+  --ink-wm: #ffffff;
+  --blue-wm: #7fa6ff;
+  --base-fill-wm: var(--accent, #0b2a6f);
+}
+
+.wordmark--navy .wm-dev {
+  -webkit-text-stroke-color: rgba(255, 255, 255, 0.42);
+}
+
+.wordmark--navy .wm-ops {
+  -webkit-text-stroke-color: rgba(127, 166, 255, 0.8);
+}
+
+.wordmark--navy:hover .wm-dev {
+  color: #ffffff;
+  -webkit-text-stroke-color: #ffffff;
+}
+
+.wordmark--navy:hover .wm-ops {
+  color: #7fa6ff;
+  -webkit-text-stroke-color: #7fa6ff;
+}
+
+.wordmark--navy .wm-sub {
+  color: #ffffff;
+}
+
+.wordmark--navy .wm-sub i {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.wordmark--navy:hover .wm-sub {
+  color: #7fa6ff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wm-dev,
+  .wm-ops,
+  .wm-sub {
+    transition: none;
+  }
+}

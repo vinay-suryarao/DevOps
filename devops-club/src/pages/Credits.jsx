@@ -1,59 +1,58 @@
 import React from 'react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 
-// Import your images from the assets folder
 import mentorImg from '../assets/vishal.png';
 import vinayImg from '../assets/Technical_Vinay.png';
 import deepImg from '../assets/Deep.png';
 import rumizaImg from '../assets/Rumiza.png';
 import Technicalcohead_Ismaeel from '../assets/Technicalcohead_Ismaeel.png';
+import { Badge, Card, EditorialBackground, SectionHeader } from '../components/ui';
 
-// Reusable card component with the new design
-const ProfileCard = ({ name, role, imageUrl, githubUrl, linkedinUrl }) => {
-  return (
-    <div className="relative bg-[#34495e] rounded-lg shadow-xl overflow-hidden group">
-      {/* Background Banner */}
-      <div className="h-24 bg-orange-400"></div>
-      
-      {/* Profile Image */}
-      <div className="absolute top-12 left-1/2 -translate-x-1/2">
-        <img
-          src={imageUrl}
-          alt={`Profile of ${name}`}
-          className="w-28 h-28 rounded-full border-4 border-[#2c3e50] transition-transform duration-300 group-hover:scale-110"
-        />
-      </div>
-
-      {/* Card Content */}
-      <div className="pt-20 pb-6 px-4 text-center">
-        <h3 className="text-2xl font-bold text-white">{name}</h3>
-        <p className="text-gray-300">{role}</p>
-        
-        {/* Social Links */}
-        <div className="mt-4 flex justify-center gap-5 text-2xl text-white">
-          <a
-            href={githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-orange-400 transform hover:-translate-y-1 transition-all"
-            aria-label={`${name}'s Github Profile`}
-          >
-            <FaGithub />
-          </a>
-          <a
-            href={linkedinUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-orange-400 transform hover:-translate-y-1 transition-all"
-            aria-label={`${name}'s LinkedIn Profile`}
-          >
-            <FaLinkedin />
-          </a>
+const ProfileCard = ({ name, role, imageUrl, githubUrl, linkedinUrl, index, isMentor = false }) => (
+  <Card number={isMentor ? undefined : index + 1} className="group flex flex-col">
+    <div className="h-24 bg-accent bg-editorial-grid-navy relative">
+      {isMentor && (
+        <div className="absolute top-3 left-4">
+          <Badge variant="on-navy">MENTOR</Badge>
         </div>
+      )}
+    </div>
+
+    <div className="-mt-14 mx-auto w-28 h-28 rounded-full p-1 bg-bg border-2 border-accent/30 shadow-navy-md overflow-hidden relative z-10">
+      <img
+        src={imageUrl}
+        alt={`Profile of ${name}`}
+        className="w-full h-full rounded-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-300"
+      />
+    </div>
+
+    <div className="pt-4 pb-6 px-5 text-center flex flex-col flex-1">
+      <h3 className="text-display text-2xl text-ink">{name}</h3>
+      <p className="text-tagline text-sm text-ink-muted mt-1">{role}</p>
+
+      <div className="mt-5 pt-4 border-t border-line flex justify-center gap-3">
+        <a
+          href={githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${name}'s Github Profile`}
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-ink hover:bg-accent hover:text-on-accent hover:border-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        >
+          <FaGithub size={18} />
+        </a>
+        <a
+          href={linkedinUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${name}'s LinkedIn Profile`}
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-ink hover:bg-accent hover:text-on-accent hover:border-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        >
+          <FaLinkedin size={18} />
+        </a>
       </div>
     </div>
-  );
-};
+  </Card>
+);
 
 export default function Credits() {
   const team = [
@@ -98,29 +97,41 @@ export default function Credits() {
   const members = team.slice(1);
 
   return (
-    <div className="py-16 px-6">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <h1 className="text-5xl font-bold mb-2 text-orange-400">Meet The Team</h1>
-          <p className="text-lg text-gray-300">The brilliant minds behind the APSIT DevOps Club website.</p>
-        </div>
+    <div className="relative bg-bg text-ink section-pad overflow-hidden">
+      <EditorialBackground glyph="</>" secondaryGlyph="CREDITS" />
 
-        {/* Team Members Section - MOVED TO TOP */}
-        <div className="mb-20">
-          <h2 className="text-3xl font-bold text-center mb-8">Core Team</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
-            {members.map((member) => (
-              <ProfileCard key={member.name} {...member} />
+      <div className="container-shell relative z-content">
+        <SectionHeader
+          eyebrow="CREDITS · 01"
+          title={
+            <>
+              Meet The <em className="text-emphasis">Team</em>
+            </>
+          }
+          tagline="The brilliant minds behind the APSIT DevOps Club website."
+          align="center"
+        />
+
+        <div className="mb-16">
+          <div className="text-center mb-10">
+            <p className="text-eyebrow text-accent mb-2">BUILDERS · 01</p>
+            <h2 className="text-display text-3xl text-ink">Core Team</h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {members.map((member, idx) => (
+              <ProfileCard key={member.name} index={idx} {...member} />
             ))}
           </div>
         </div>
 
-        {/* Mentor Section - MOVED TO BOTTOM */}
-        <div>
-          <h2 className="text-3xl font-bold text-center mb-8">Our Mentor</h2>
+        <div className="pt-12 border-t border-line">
+          <div className="text-center mb-10">
+            <p className="text-eyebrow text-accent mb-2">GUIDANCE · 02</p>
+            <h2 className="text-display text-3xl text-ink">Our Mentor</h2>
+          </div>
           <div className="flex justify-center">
             <div className="w-full max-w-sm">
-              <ProfileCard {...mentor} />
+              <ProfileCard index={0} isMentor {...mentor} />
             </div>
           </div>
         </div>

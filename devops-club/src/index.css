@@ -175,20 +175,44 @@
 /* Decorative Background Glyphs */
 .glyph-outline {
   font-family: var(--font-display);
-  font-weight: 900;
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(10, 26, 63, 0.08);
+  font-weight: 800;
+  color: var(--bg);
+  paint-order: stroke fill;
+  -webkit-text-stroke: 3px rgba(10, 26, 63, 0.16);
   user-select: none;
-  pointer-events: none;
+  pointer-events: auto;
+  cursor: default;
+  transition: color 0.6s ease, -webkit-text-stroke-color 0.6s ease;
+}
+
+.glyph-outline.is-lit,
+.glyph-outline:hover {
+  color: #D8E2FA;
+  -webkit-text-stroke-color: var(--accent);
+}
+
+.glyph-outline--accent.is-lit,
+.glyph-outline--accent:hover {
+  color: #C7D8FF;
+  -webkit-text-stroke-color: var(--accent-bright);
 }
 
 .glyph-outline-on-navy {
   font-family: var(--font-display);
-  font-weight: 900;
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.10);
+  font-weight: 800;
+  color: var(--accent);
+  paint-order: stroke fill;
+  -webkit-text-stroke: 3px rgba(255, 255, 255, 0.24);
   user-select: none;
-  pointer-events: none;
+  pointer-events: auto;
+  cursor: default;
+  transition: color 0.6s ease, -webkit-text-stroke-color 0.6s ease;
+}
+
+.glyph-outline-on-navy.is-lit,
+.glyph-outline-on-navy:hover {
+  color: #1E449E;
+  -webkit-text-stroke-color: #7FA6FF;
 }
 
 /* Skeleton Shimmer */
@@ -290,4 +314,14 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Swiper Accent Tokens */
+.swiper-button-next,
+.swiper-button-prev {
+  color: var(--accent) !important;
+}
+
+.swiper-pagination-bullet-active {
+  background: var(--accent) !important;
 }
