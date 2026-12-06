@@ -2,54 +2,292 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  overflow-x: hidden;
+:root {
+  /* Color Palette (Navy on White) */
+  --bg: #FFFFFF;
+  --surface: #F4F6FB;
+  --surface-2: #E9EDF7;
+  --ink: #0A1A3F;
+  --ink-muted: #4A5878;
+  --accent: #0B2A6F;
+  --accent-bright: #2F5BFF;
+  --accent-strong: #06194A;
+  --accent-soft: #DCE4F7;
+  --line: rgba(10, 26, 63, 0.12);
+  --on-accent: #FFFFFF;
+
+  /* RGB channels for Tailwind opacity modifiers */
+  --bg-rgb: 255 255 255;
+  --surface-rgb: 244 246 251;
+  --surface-2-rgb: 233 237 247;
+  --ink-rgb: 10 26 63;
+  --ink-muted-rgb: 74 88 120;
+  --accent-rgb: 11 42 111;
+  --accent-bright-rgb: 47 91 255;
+  --accent-strong-rgb: 6 25 74;
+  --accent-soft-rgb: 220 228 247;
+  --on-accent-rgb: 255 255 255;
+
+  /* Semantic Status Tokens (navy-harmonized, zero pink/black) */
+  --status-success-bg: #E6F4EE;
+  --status-success-ink: #0F5132;
+  --status-success-line: rgba(15, 81, 50, 0.25);
+  --status-error-bg: #FDF0ED;
+  --status-error-ink: #8A1C14;
+  --status-error-line: rgba(138, 28, 20, 0.25);
+  --status-warn-bg: #EEF2FF;
+  --status-warn-ink: #0B2A6F;
+
+  /* Typography */
+  --font-display: "Outfit", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 9999px;
+
+  /* Navy-Tinted Shadows */
+  --shadow-sm: 0 4px 16px rgba(10, 26, 63, 0.06);
+  --shadow-md: 0 12px 32px rgba(10, 26, 63, 0.10);
+  --shadow-lg: 0 22px 48px rgba(11, 42, 111, 0.16);
+  --shadow-glow: 0 0 36px rgba(47, 91, 255, 0.28);
+
+  /* Layout & Spacing */
+  --container-max: 1280px;
+  --gutter: 16px;
+  --section-py: clamp(72px, 10vw, 160px);
+
+  /* Z-index layers */
+  --z-bg: 0;
+  --z-content: 10;
+  --z-sticky: 40;
+  --z-drawer: 50;
+  --z-modal: 80;
+  --z-intro: 90;
 }
 
-body {
-  background-color: white;
-  margin: 0;
-  padding: 0;
-  min-height: 100vh;
-  max-width: 100%;
-  overflow-x: hidden;
+@media (min-width: 640px) {
+  :root {
+    --gutter: 24px;
+  }
 }
 
+@layer base {
+  html {
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    color: var(--ink);
+    background-color: var(--bg);
+  }
 
-/* Ripple effect for logo animation */
-.ripple-effect {
-  animation: rippleAnim 3s infinite ease-in-out;
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    max-width: 100%;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--ink);
+  }
 }
 
-@keyframes rippleAnim {
+/* Core Typography Utility Classes */
+.text-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+}
 
-  0%,
+.text-eyebrow {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(0.6875rem, 0.78vw, 0.8125rem);
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+.text-tagline {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.text-emphasis {
+  display: inline-block;
+  font-style: normal;
+  transform: skewX(-10deg);
+  color: var(--accent);
+  padding-inline: 0.05em;
+}
+
+.text-emphasis-on-navy {
+  display: inline-block;
+  font-style: normal;
+  transform: skewX(-10deg);
+  color: #7FA6FF;
+  padding-inline: 0.05em;
+}
+
+/* Layout Shells */
+.container-shell {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section-pad {
+  padding-block: var(--section-py);
+}
+
+/* Subtle Architectural Editorial Grid Background */
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(10, 26, 63, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 26, 63, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-editorial-grid-navy {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Decorative Background Glyphs */
+.glyph-outline {
+  font-family: var(--font-display);
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(10, 26, 63, 0.08);
+  user-select: none;
+  pointer-events: none;
+}
+
+.glyph-outline-on-navy {
+  font-family: var(--font-display);
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.10);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Skeleton Shimmer */
+.skeleton-surface {
+  background: linear-gradient(
+    90deg,
+    var(--surface) 25%,
+    var(--surface-2) 50%,
+    var(--surface) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.6s ease-in-out infinite;
+}
+
+/* Animations */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
   100% {
-    transform: scale(1);
-    filter: drop-shadow(0 0 5px #4C8098);
-    /* secondary */
-  }
-
-  50% {
-    transform: scale(1.05);
-    filter: drop-shadow(0 0 15px #FF6B3E);
-    /* accent */
+    transform: translateX(-50%);
   }
 }
 
-/* Optional: fade-in for smooth text or elements */
+.animate-marquee {
+  animation: marquee-scroll 40s linear infinite;
+}
+
+.animate-marquee-slow {
+  animation: marquee-scroll 55s linear infinite;
+}
+
+.hover\:pause-animation:hover {
+  animation-play-state: paused;
+}
+
 .fade-in {
-  animation: fadeIn 2s ease-in-out;
+  animation: fadeIn 0.5s ease-out forwards;
 }
 
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(15px);
+    transform: translateY(12px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.55s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.35s ease-out forwards;
+}
+
+.animate-slide-down {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+@keyframes rippleAnim {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 6px rgba(11, 42, 111, 0.25));
+  }
+  50% {
+    transform: scale(1.04);
+    filter: drop-shadow(0 0 18px rgba(47, 91, 255, 0.38));
+  }
+}
+
+.ripple-effect {
+  animation: rippleAnim 3s infinite ease-in-out;
+}
+
+/* Reduced Motion Guard */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
