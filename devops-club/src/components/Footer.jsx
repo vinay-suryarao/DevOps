@@ -40,10 +40,10 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="relative bg-accent text-on-accent pt-16 pb-8 border-t border-on-accent/15 bg-editorial-grid-navy overflow-hidden">
+    <footer className="relative bg-accent text-on-accent pt-12 sm:pt-16 pb-6 sm:pb-8 border-t border-on-accent/15 bg-editorial-grid-navy overflow-hidden">
       <div className="container-shell relative z-content">
         {/* Top 4-Column Directory */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-on-accent/15">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 pb-10 sm:pb-12 border-b border-on-accent/15">
           {/* Column 1: Brand + Mission + Credit */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
@@ -72,8 +72,8 @@ export default function Footer() {
 
           {/* Column 2: Quick Links */}
           <div>
-            <h3 className="text-eyebrow text-on-accent/70 mb-5">Quick Links</h3>
-            <ul className="space-y-3 font-body text-sm">
+            <h3 className="text-eyebrow text-on-accent/70 mb-4 sm:mb-5">Quick Links</h3>
+            <ul className="grid grid-cols-2 sm:grid-cols-1 gap-2.5 sm:gap-3 font-body text-sm">
               {quickLinks.map((item) => (
                 <li key={item.path}>
                   <Link
@@ -125,8 +125,8 @@ export default function Footer() {
 
           {/* Column 4: Network / Socials */}
           <div>
-            <h3 className="text-eyebrow text-on-accent/70 mb-5">Network</h3>
-            <div className="space-y-3">
+            <h3 className="text-eyebrow text-on-accent/70 mb-4 sm:mb-5">Network</h3>
+            <div className="grid grid-cols-1 gap-3">
               <a
                 href="https://github.com/orgs/Devops-Club-APSIT"
                 target="_blank"
@@ -169,8 +169,8 @@ export default function Footer() {
         </div>
 
         {/* Single-Line Bottom Bar */}
-        <div className="pt-6 flex flex-col lg:flex-row items-center justify-between gap-4 font-body font-semibold text-[11px] uppercase tracking-[0.14em] text-on-accent/75">
-          <div className="flex items-center gap-3 text-center sm:text-left">
+        <div className="pt-5 sm:pt-6 flex flex-col lg:flex-row items-center justify-between gap-3.5 sm:gap-4 font-body font-semibold text-[10px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.14em] text-on-accent/75 text-center">
+          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-3">
             <img
               src={logo}
               alt=""

@@ -139,7 +139,7 @@ const Redhat = () => {
                 key={educator.name}
                 variant="navy"
                 number={index + 1}
-                className="flex flex-col justify-between p-6 sm:p-8"
+                className="flex flex-col justify-between p-5 sm:p-8"
               >
                 <div className="space-y-4 mb-6">
                   <Badge variant="on-navy">
@@ -180,14 +180,14 @@ const Redhat = () => {
                 key={story.title}
                 variant="surface"
                 number={index + 1}
-                className="flex flex-col p-6 sm:p-8"
+                className="flex flex-col p-5 sm:p-8"
               >
-                <div className="flex-grow space-y-3 mb-6">
+                <div className="flex-grow space-y-3 mb-5 sm:mb-6">
                   <Badge variant="soft">
                     {story.icon}
                     <span>{story.title}</span>
                   </Badge>
-                  <h3 className="text-display text-2xl sm:text-3xl text-ink">
+                  <h3 className="text-display text-xl sm:text-3xl text-ink">
                     {story.name}
                   </h3>
                   <p className="text-ink-muted text-sm sm:text-base leading-relaxed">
@@ -195,7 +195,7 @@ const Redhat = () => {
                   </p>
                 </div>
 
-                <div className="mt-auto h-[300px] rounded-card bg-bg border border-line p-2 overflow-hidden">
+                <div className="mt-auto h-[230px] sm:h-[300px] rounded-card bg-bg border border-line p-2 overflow-hidden">
                   {story.type === 'slider' ? (
                     <Swiper
                       modules={[Navigation, Pagination, Autoplay]}

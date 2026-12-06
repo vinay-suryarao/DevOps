@@ -82,12 +82,12 @@ export const BrochureCard = ({ brochure, onOpen, index = 0 }) => {
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-2.5 mt-auto pt-2">
+          <div className="grid grid-cols-2 gap-2.5 mt-auto pt-2">
             <Button
               onClick={() => onOpen(brochure)}
               variant="primary"
               size="sm"
-              className="flex-1"
+              className="w-full"
             >
               <span className="inline-flex items-center gap-1.5">
                 <Globe size={14} aria-hidden="true" />
@@ -99,7 +99,7 @@ export const BrochureCard = ({ brochure, onOpen, index = 0 }) => {
               download={brochure.downloadFilename}
               variant="outline"
               size="sm"
-              className="flex-1"
+              className="w-full"
             >
               <span className="inline-flex items-center gap-1.5">
                 <Download size={14} aria-hidden="true" />

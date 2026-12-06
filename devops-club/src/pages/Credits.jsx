@@ -9,16 +9,23 @@ import Technicalcohead_Ismaeel from '../assets/Technicalcohead_Ismaeel.png';
 import { Badge, Card, EditorialBackground, SectionHeader } from '../components/ui';
 
 const ProfileCard = ({ name, role, imageUrl, githubUrl, linkedinUrl, index, isMentor = false }) => (
-  <Card number={isMentor ? undefined : index + 1} className="group flex flex-col">
-    <div className="h-24 bg-accent bg-editorial-grid-navy relative">
-      {isMentor && (
+  <Card className="group flex flex-col">
+    <div className="h-16 sm:h-24 bg-accent bg-editorial-grid-navy relative">
+      {isMentor ? (
         <div className="absolute top-3 left-4">
           <Badge variant="on-navy">MENTOR</Badge>
         </div>
+      ) : (
+        <span
+          aria-hidden="true"
+          className="absolute top-3 right-4 font-display font-extrabold text-xs sm:text-sm text-on-accent/55"
+        >
+          {String(index + 1).padStart(2, '0')}
+        </span>
       )}
     </div>
 
-    <div className="-mt-14 mx-auto w-28 h-28 rounded-full p-1 bg-bg border-2 border-accent/30 shadow-navy-md overflow-hidden relative z-10">
+    <div className="-mt-10 sm:-mt-14 mx-auto w-20 h-20 sm:w-28 sm:h-28 rounded-full p-1 bg-bg border-2 border-accent/30 shadow-navy-md overflow-hidden relative z-10">
       <img
         src={imageUrl}
         alt={`Profile of ${name}`}
@@ -26,9 +33,9 @@ const ProfileCard = ({ name, role, imageUrl, githubUrl, linkedinUrl, index, isMe
       />
     </div>
 
-    <div className="pt-4 pb-6 px-5 text-center flex flex-col flex-1">
-      <h3 className="text-display text-2xl text-ink">{name}</h3>
-      <p className="text-tagline text-sm text-ink-muted mt-1">{role}</p>
+    <div className="pt-3 sm:pt-4 pb-5 sm:pb-6 px-3.5 sm:px-5 text-center flex flex-col flex-1">
+      <h3 className="text-display text-base sm:text-2xl text-ink">{name}</h3>
+      <p className="text-tagline text-xs sm:text-sm text-ink-muted mt-1">{role}</p>
 
       <div className="mt-5 pt-4 border-t border-line flex justify-center gap-3">
         <a
@@ -117,7 +124,7 @@ export default function Credits() {
             <p className="text-eyebrow text-accent mb-2">BUILDERS · 01</p>
             <h2 className="text-display text-3xl text-ink">Core Team</h2>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-8">
             {members.map((member, idx) => (
               <ProfileCard key={member.name} index={idx} {...member} />
             ))}

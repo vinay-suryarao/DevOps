@@ -18,10 +18,10 @@ export function Button({
 }) {
   const sizeClasses =
     size === 'sm'
-      ? 'px-4 py-2 text-[11px] gap-1.5'
+      ? 'px-3.5 sm:px-4 py-2 min-h-[36px] text-[10.5px] sm:text-[11px] gap-1.5'
       : size === 'lg'
-        ? 'px-7 py-3.5 text-xs gap-2.5'
-        : 'px-5 py-2.5 text-xs gap-2';
+        ? 'px-5 sm:px-7 py-3 sm:py-3.5 min-h-[46px] text-[11px] sm:text-xs gap-2 sm:gap-2.5'
+        : 'px-4 sm:px-5 py-2.5 min-h-[42px] text-[11px] sm:text-xs gap-2';
 
   const variantMap = {
     primary:
@@ -36,7 +36,7 @@ export function Button({
       'bg-surface text-ink border-[1.5px] border-line hover:bg-accent-soft hover:border-accent/40',
   };
 
-  const base = `group inline-flex items-center justify-center rounded-full font-body font-semibold uppercase tracking-[0.12em] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer ${sizeClasses} ${variantMap[variant] || variantMap.primary} ${className}`;
+  const base = `group inline-flex items-center justify-center rounded-full font-body font-semibold uppercase tracking-[0.1em] sm:tracking-[0.12em] whitespace-nowrap transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer ${sizeClasses} ${variantMap[variant] || variantMap.primary} ${className}`;
 
   const content = (
     <>
@@ -79,6 +79,7 @@ export function Card({
   children,
   variant = 'white',
   number,
+  numberOnImage = false,
   hoverable = true,
   className = '',
   ...props
@@ -102,8 +103,12 @@ export function Card({
       {number !== undefined && number !== null && (
         <span
           aria-hidden="true"
-          className={`absolute top-4 right-5 font-display font-extrabold text-sm tracking-tight select-none pointer-events-none ${
-            variant === 'navy' ? 'text-on-accent/40' : 'text-accent/35'
+          className={`absolute z-10 font-display font-extrabold tracking-tight select-none pointer-events-none ${
+            numberOnImage
+              ? 'top-3 right-3 rounded-full bg-bg/90 backdrop-blur-sm border border-line px-2.5 py-0.5 text-xs text-ink shadow-navy-sm'
+              : `top-3.5 right-4 sm:top-4 sm:right-5 text-xs sm:text-sm ${
+                  variant === 'navy' ? 'text-on-accent/45' : 'text-accent/40'
+                }`
           }`}
         >
           {String(number).padStart(2, '0')}
@@ -133,7 +138,7 @@ export function Badge({
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-body font-semibold text-[11px] uppercase tracking-[0.14em] leading-none ${styles} ${className}`}
+      className={`inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-1.5 font-body font-semibold text-[10px] sm:text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.14em] leading-snug text-center ${styles} ${className}`}
     >
       {children}
     </span>
@@ -163,12 +168,12 @@ export function SectionHeader({
         isCenter
           ? 'items-center text-center'
           : 'md:flex-row md:items-end md:justify-between text-left'
-      } gap-6 mb-10 md:mb-14 ${className}`}
+      } gap-4 sm:gap-6 mb-8 sm:mb-10 md:mb-14 ${className}`}
     >
       <div className={isCenter ? 'max-w-3xl mx-auto' : 'max-w-3xl'}>
         {eyebrow && (
           <p
-            className={`text-eyebrow mb-3 ${
+            className={`text-eyebrow mb-2.5 sm:mb-3 ${
               isNavy ? 'text-accent-soft' : 'text-accent'
             }`}
           >
@@ -176,7 +181,7 @@ export function SectionHeader({
           </p>
         )}
         <h2
-          className={`text-display text-[clamp(2.25rem,5.5vw,4.75rem)] ${
+          className={`text-display text-[clamp(1.85rem,5.5vw,4.75rem)] ${
             isNavy ? 'text-on-accent' : 'text-ink'
           }`}
         >
@@ -184,7 +189,7 @@ export function SectionHeader({
         </h2>
         {tagline && (
           <p
-            className={`text-tagline text-base sm:text-lg mt-4 ${
+            className={`text-tagline text-sm sm:text-lg mt-3 sm:mt-4 ${
               isNavy ? 'text-on-accent/80' : 'text-ink-muted'
             }`}
           >
@@ -370,7 +375,7 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-modal flex items-center justify-center p-4 bg-ink/55 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-modal flex items-center justify-center p-3 sm:p-4 bg-ink/55 backdrop-blur-sm animate-fade-in"
       role="dialog"
       aria-modal="true"
       aria-label={typeof title === 'string' ? title : 'Dialog'}
@@ -379,7 +384,7 @@ export function Modal({
       }}
     >
       <div
-        className={`relative w-full ${maxWidth} max-h-[90vh] overflow-y-auto rounded-card-lg bg-bg border border-line shadow-navy-lg p-6 sm:p-8 text-ink`}
+        className={`relative w-full ${maxWidth} max-h-[90dvh] overflow-y-auto rounded-card-lg bg-bg border border-line shadow-navy-lg p-5 sm:p-8 text-ink`}
       >
         {onClose && (
           <button
@@ -419,7 +424,7 @@ export function Tabs({ items = [], activeId, onChange, className = '' }) {
   return (
     <div
       role="tablist"
-      className={`inline-flex flex-wrap items-center gap-1 rounded-full border border-line bg-surface p-1 ${className}`}
+      className={`inline-flex max-w-full items-center gap-1 rounded-full border border-line bg-surface p-1 overflow-x-auto ${className}`}
     >
       {items.map((item) => {
         const active = item.id === activeId;
@@ -430,7 +435,7 @@ export function Tabs({ items = [], activeId, onChange, className = '' }) {
             role="tab"
             aria-selected={active}
             onClick={() => onChange(item.id)}
-            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 font-body text-xs font-semibold uppercase tracking-[0.12em] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+            className={`inline-flex shrink-0 items-center gap-2 rounded-full px-3.5 sm:px-4 py-2 font-body text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] whitespace-nowrap transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
               active
                 ? 'bg-accent text-on-accent shadow-navy-sm'
                 : 'text-ink-muted hover:text-ink'
@@ -520,9 +525,9 @@ export function EditorialBackground({
       {glyph && (
         <span
           ref={primaryRef}
-          className={`${baseClass} ${primaryLit ? 'is-lit' : ''} relative z-[5] block w-fit ${
-            isNavy ? 'ml-4 sm:ml-12 mr-auto' : 'ml-auto mr-4 sm:mr-12'
-          } mt-3 text-[clamp(3.75rem,10.5vw,9rem)] leading-none`}
+          className={`${baseClass} ${primaryLit ? 'is-lit' : ''} relative z-[5] block w-fit opacity-70 sm:opacity-100 ${
+            isNavy ? 'ml-3 sm:ml-12 mr-auto' : 'ml-auto mr-3 sm:mr-12'
+          } mt-2 sm:mt-3 text-[clamp(2.1rem,9.5vw,9rem)] leading-none`}
         >
           {glyph}
         </span>
@@ -530,7 +535,7 @@ export function EditorialBackground({
       {secondaryGlyph && (
         <span
           ref={secondaryRef}
-          className={`${secondaryClass} ${secondaryLit ? 'is-lit' : ''} absolute z-[5] bottom-3 left-4 sm:left-12 text-[clamp(3.25rem,9vw,7.5rem)] leading-none`}
+          className={`${secondaryClass} ${secondaryLit ? 'is-lit' : ''} absolute z-[5] opacity-70 sm:opacity-100 bottom-2 sm:bottom-3 left-3 sm:left-12 text-[clamp(1.85rem,8vw,7.5rem)] leading-none`}
         >
           {secondaryGlyph}
         </span>

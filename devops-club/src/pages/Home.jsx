@@ -112,12 +112,12 @@ const CoordinatorCard = ({ coordinator, index }) => {
 
   return (
     <div
-      className="group w-full max-w-[320px] h-[400px] [perspective:1000px]"
+      className="group w-full max-w-[340px] sm:max-w-[320px] h-[340px] sm:h-[400px] [perspective:1000px]"
       onMouseLeave={() => setFlipped(false)}
     >
       <div
         onClick={() => setFlipped((prev) => !prev)}
-        className={`relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] cursor-pointer ${
+        className={`flip-card-inner relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] cursor-pointer ${
           flipped ? "[transform:rotateY(180deg)]" : ""
         }`}
       >
@@ -126,23 +126,24 @@ const CoordinatorCard = ({ coordinator, index }) => {
           <Card
             number={index + 1}
             hoverable={false}
-            className="w-full h-full p-6 flex flex-col items-center justify-center text-center shadow-navy-md"
+            className="w-full h-full p-5 sm:p-6 flex flex-col items-center justify-center text-center shadow-navy-md"
           >
-            <div className="w-36 h-36 rounded-full p-1 bg-accent-soft border-2 border-accent/25 mb-5 overflow-hidden">
+            <div className="w-24 h-24 sm:w-36 sm:h-36 rounded-full p-1 bg-accent-soft border-2 border-accent/25 mb-3.5 sm:mb-5 overflow-hidden">
               <img
                 src={coordinator.image}
                 alt={coordinator.name}
                 className="w-full h-full rounded-full object-cover transition-transform duration-300 group-hover:scale-105"
               />
             </div>
-            <h3 className="text-display text-2xl text-ink">
+            <h3 className="text-display text-xl sm:text-2xl text-ink">
               {coordinator.name}
             </h3>
-            <p className="text-tagline text-sm text-ink-muted mt-2">
+            <p className="text-tagline text-xs sm:text-sm text-ink-muted mt-1.5 sm:mt-2">
               {coordinator.role}
             </p>
-            <span className="mt-5 font-body text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">
-              Hover or Tap for Credentials →
+            <span className="mt-4 sm:mt-5 font-body text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
+              <span className="sm:hidden">Tap for Credentials →</span>
+              <span className="hidden sm:inline">Hover or Tap for Credentials →</span>
             </span>
           </Card>
         </div>
@@ -153,13 +154,13 @@ const CoordinatorCard = ({ coordinator, index }) => {
             variant="navy"
             number={index + 1}
             hoverable={false}
-            className="w-full h-full p-6 flex flex-col items-center justify-center text-center shadow-navy-lg"
+            className="w-full h-full p-5 sm:p-6 flex flex-col items-center justify-center text-center shadow-navy-lg"
           >
             <p className="text-eyebrow text-[#7FA6FF] mb-1">CREDENTIALS</p>
-            <h4 className="text-display text-2xl text-on-accent mb-5">
+            <h4 className="text-display text-xl sm:text-2xl text-on-accent mb-4 sm:mb-5">
               Certified
             </h4>
-            <ul className="flex flex-wrap justify-center gap-2 mb-6">
+            <ul className="flex flex-wrap justify-center gap-1.5 sm:gap-2 mb-5 sm:mb-6">
               {coordinator.skills.map((skill, idx) => (
                 <li key={idx}>
                   <Badge variant="on-navy">{skill}</Badge>
@@ -177,6 +178,9 @@ const CoordinatorCard = ({ coordinator, index }) => {
               <FaLinkedin size={16} aria-hidden="true" />
               <span>LinkedIn</span>
             </a>
+            <span className="mt-3 sm:hidden font-body text-[10px] uppercase tracking-[0.14em] text-on-accent/70">
+              Tap to flip back
+            </span>
           </Card>
         </div>
       </div>
@@ -206,14 +210,14 @@ const EventRow = ({ videoSrc, title, description, videoPosition, index, reducedM
 
   const textElement = (
     <div className="w-full md:w-1/2">
-      <Card number={index + 1} className="p-8 sm:p-10 shadow-navy-sm">
+      <Card number={index + 1} className="p-5 sm:p-8 lg:p-10 shadow-navy-sm">
         <p className="text-eyebrow text-accent mb-2">
           CONCEPT · {String(index + 1).padStart(2, "0")}
         </p>
-        <h3 className="text-display text-2xl sm:text-3xl text-ink mb-4">
+        <h3 className="text-display text-xl sm:text-3xl text-ink mb-3 sm:mb-4">
           {title}
         </h3>
-        <p className="text-ink-muted text-base sm:text-lg leading-relaxed">
+        <p className="text-ink-muted text-sm sm:text-lg leading-relaxed">
           {description}
         </p>
       </Card>
@@ -226,7 +230,7 @@ const EventRow = ({ videoSrc, title, description, videoPosition, index, reducedM
       initial={reducedMotion ? false : "hidden"}
       whileInView="show"
       viewport={{ once: true, amount: 0.25 }}
-      className={`flex flex-col md:flex-row items-center gap-8 lg:gap-12 w-full ${
+      className={`flex flex-col md:flex-row items-center gap-5 sm:gap-8 lg:gap-12 w-full ${
         videoPosition === "right" ? "md:flex-row-reverse" : ""
       }`}
     >
@@ -242,33 +246,33 @@ const Home = () => {
   return (
     <div className="relative font-body w-full overflow-x-hidden bg-bg text-ink">
       {/* 1. HERO SECTION */}
-      <section className="relative min-h-[calc(100vh-80px)] flex flex-col justify-between overflow-hidden border-b border-line">
-        <div className="relative flex-1 flex items-center py-20 sm:py-24">
+      <section className="relative min-h-[calc(100dvh-64px)] sm:min-h-[calc(100dvh-80px)] flex flex-col justify-between overflow-hidden border-b border-line">
+        <div className="relative flex-1 flex items-center py-8 sm:py-16 lg:py-24">
           <EditorialBackground glyph="</>" secondaryGlyph="01/" />
           <div className="container-shell relative z-content w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center w-full">
             {/* Left Copy Column */}
             <MotionDiv
               initial={reducedMotion ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: "easeOut" }}
-              className="lg:col-span-7 space-y-6"
+              className="lg:col-span-7 space-y-5 sm:space-y-6"
             >
-              <div className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-1.5">
-                <span className="h-2 w-2 rounded-full bg-accent-bright" aria-hidden="true" />
-                <span className="text-eyebrow text-accent">
+              <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-line bg-surface px-3 sm:px-4 py-1.5">
+                <span className="h-2 w-2 rounded-full bg-accent-bright shrink-0" aria-hidden="true" />
+                <span className="font-body font-semibold uppercase text-accent text-[9.5px] sm:text-xs tracking-[0.07em] sm:tracking-[0.18em] leading-tight">
                   A. P. SHAH INSTITUTE OF TECHNOLOGY · DEPT. OF IT
                 </span>
               </div>
 
-              <h1 className="text-display text-[clamp(3rem,8vw,6.75rem)] text-ink">
+              <h1 className="text-display text-[clamp(2.5rem,8.5vw,6.75rem)] text-ink">
                 WELCOME TO <em className="text-emphasis">DEVOPS</em> CLUB
               </h1>
 
-              <div className="space-y-2 max-w-2xl">
-                <p className="text-tagline text-lg sm:text-xl text-ink-muted">
+              <div className="space-y-1 max-w-2xl">
+                <p className="text-tagline text-base sm:text-xl text-ink-muted">
                   Orchestrating digital transformation through{" "}
-                  <span className="font-display font-extrabold not-italic uppercase text-accent tracking-tight">
+                  <span className="block sm:inline font-display font-extrabold not-italic uppercase text-accent tracking-tight min-h-[1.75rem]">
                     <Typewriter
                       words={services.map((s) => s.title)}
                       loop={0}
@@ -282,7 +286,7 @@ const Home = () => {
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-3 sm:gap-4 pt-1 sm:pt-2">
                 <Button to="/events" variant="primary" size="lg" showArrow>
                   Events
                 </Button>
@@ -327,7 +331,7 @@ const Home = () => {
                 <FaGitAlt size={15} />
               </div>
 
-              <Card hoverable={false} className="p-2.5 shadow-navy-lg bg-surface">
+              <Card hoverable={false} className="p-2 sm:p-2.5 shadow-navy-lg bg-surface">
                 <div className="rounded-control overflow-hidden aspect-video bg-surface-2">
                   <video
                     autoPlay={!reducedMotion}
@@ -339,6 +343,22 @@ const Home = () => {
                   />
                 </div>
               </Card>
+
+              {/* Mobile Tech Badges */}
+              <div
+                aria-hidden="true"
+                className="flex sm:hidden flex-wrap items-center justify-center gap-2 mt-3"
+              >
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-bg px-3 py-1.5 text-[11px] font-mono font-semibold uppercase tracking-wider text-accent shadow-navy-sm">
+                  <FaDocker size={14} /> Docker
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-bg px-3 py-1.5 text-[11px] font-mono font-semibold uppercase tracking-wider text-accent shadow-navy-sm">
+                  <SiKubernetes size={14} /> Kubernetes
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-[11px] font-mono font-semibold uppercase tracking-wider text-ink">
+                  <FaLinux size={14} /> <FaGitAlt size={14} />
+                </span>
+              </div>
             </MotionDiv>
           </div>
           </div>
@@ -380,51 +400,51 @@ const Home = () => {
             align="center"
           />
 
-          <div className="rounded-card-lg border border-on-accent/15 bg-on-accent/5 p-6 sm:p-10 lg:p-12 shadow-navy-lg">
-            <div className="flex items-center justify-between flex-wrap gap-4 pb-6 mb-8 border-b border-on-accent/15">
+          <div className="rounded-card-lg border border-on-accent/15 bg-on-accent/5 p-5 sm:p-10 lg:p-12 shadow-navy-lg">
+            <div className="flex items-center justify-between flex-wrap gap-4 pb-5 sm:pb-6 mb-6 sm:mb-8 border-b border-on-accent/15">
               <Badge variant="on-navy">PREMIUM ACADEMIC PARTNER</Badge>
               <img
                 src={redHatLogoHat}
                 alt="Red Hat Logo"
-                className="h-10 w-auto bg-on-accent rounded-control px-3 py-1.5 object-contain"
+                className="h-9 sm:h-10 w-auto bg-on-accent rounded-control px-3 py-1.5 object-contain"
               />
             </div>
 
-            <div className="flex flex-col lg:flex-row items-center gap-10">
+            <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-10">
               <div className="w-full lg:w-1/2 flex justify-center">
-                <div className="rounded-card-lg bg-bg p-3 shadow-navy-lg overflow-hidden">
+                <div className="rounded-card-lg bg-bg p-2.5 sm:p-3 shadow-navy-lg overflow-hidden w-full">
                   <img
                     src={premiumpartner}
                     alt="APSIT Red Hat Academy Certificate"
-                    className="rounded-control object-contain max-h-[400px] w-full"
+                    className="rounded-control object-contain max-h-[260px] sm:max-h-[400px] w-full"
                   />
                 </div>
               </div>
 
               <div className="w-full lg:w-1/2 space-y-4">
-                <p className="text-on-accent/90 text-base sm:text-lg leading-relaxed">
+                <p className="text-on-accent/90 text-sm sm:text-lg leading-relaxed">
                   <b>Red Hat Academy</b> is a global program that connects
                   industry and academia, helping students build skills in Linux,
                   cloud, containers, and automation with real-world, hands-on
                   learning.
                 </p>
-                <p className="text-on-accent/90 text-base sm:text-lg leading-relaxed">
+                <p className="text-on-accent/90 text-sm sm:text-lg leading-relaxed">
                   In collaboration with the <b>APSIT DevOps Club</b>, this
                   premium partnership offers workshops, certifications, and
                   mentorship from Red Hat certified professionals, ensuring
                   students gain both knowledge and practical expertise.
                 </p>
-                <p className="text-on-accent/90 text-base sm:text-lg leading-relaxed">
+                <p className="text-on-accent/90 text-sm sm:text-lg leading-relaxed">
                   Together, <b>Red Hat Academy</b> and{" "}
                   <b>APSIT DevOps Club</b> prepare students to be future-ready
                   IT professionals, combining academic excellence with
                   industry-relevant DevOps and cloud skills.
                 </p>
-                <p className="text-tagline text-on-accent/80 pt-2">
+                <p className="text-tagline text-sm sm:text-base text-on-accent/80 pt-1">
                   Click the button to know more.
                 </p>
                 <div className="pt-2">
-                  <Button to="/redhat" variant="on-navy" size="lg" showArrow>
+                  <Button to="/redhat" variant="on-navy" size="lg" className="w-full sm:w-auto" showArrow>
                     APSIT RHA
                   </Button>
                 </div>
@@ -472,7 +492,7 @@ const Home = () => {
             align="center"
           />
 
-          <div className="flex flex-col items-center gap-12 lg:gap-16">
+          <div className="flex flex-col items-center gap-8 lg:gap-16">
             {events.map((event, index) => (
               <EventRow
                 key={event.title}

@@ -553,7 +553,7 @@ const RegistrationForm = ({ event, onClose }) => {
 
 // --- Event Cards ---
 const EventCard = ({ event, onRegister, index }) => (
-  <Card number={index + 1} className="group flex flex-col text-left">
+  <Card number={index + 1} numberOnImage className="group flex flex-col text-left">
     <div className="relative aspect-video w-full overflow-hidden bg-surface">
       <img
         src={event.posterUrl}
@@ -612,6 +612,7 @@ const CompactPastEventCard = ({ event, onViewMore, onPrefetch, index }) => (
   <Card
     variant="surface"
     number={index + 1}
+    numberOnImage
     onMouseEnter={() => onPrefetch && onPrefetch(event.id)}
     className="group flex flex-col text-left"
   >
@@ -633,9 +634,9 @@ const CompactPastEventCard = ({ event, onViewMore, onPrefetch, index }) => (
       </div>
     </div>
 
-    <div className="p-5 flex flex-col flex-grow w-full">
-      <h3 className="text-display text-lg text-ink mb-1.5 truncate">{event.name}</h3>
-      <p className="flex items-center gap-1.5 text-xs text-ink-muted mb-4">
+    <div className="p-3.5 sm:p-5 flex flex-col flex-grow w-full">
+      <h3 className="text-display text-sm sm:text-lg text-ink mb-1 sm:mb-1.5 truncate">{event.name}</h3>
+      <p className="flex items-center gap-1.5 text-[11px] sm:text-xs text-ink-muted mb-3 sm:mb-4">
         <Calendar className="w-3.5 h-3.5 text-accent shrink-0" aria-hidden="true" />
         <span>
           {new Date(event.date).toLocaleDateString('en-GB', {
@@ -679,7 +680,7 @@ const PastEventDetail = ({ event, onBack, loadingGallery }) => {
           <img
             src={heroSrc}
             alt={event.name}
-            className="w-full h-64 md:h-96 object-cover border-b border-line"
+            className="w-full h-52 sm:h-64 md:h-96 object-cover border-b border-line"
             loading="eager"
             decoding="async"
             onError={(e) => {
@@ -687,10 +688,10 @@ const PastEventDetail = ({ event, onBack, loadingGallery }) => {
             }}
           />
         ) : (
-          <Skeleton className="w-full h-64 md:h-96 rounded-none" />
+          <Skeleton className="w-full h-52 sm:h-64 md:h-96 rounded-none" />
         )}
 
-        <div className="p-6 sm:p-10 md:p-12">
+        <div className="p-5 sm:p-10 md:p-12">
           <Badge variant="soft" className="mb-3">
             EVENT RECAP
           </Badge>
@@ -747,9 +748,9 @@ const PastEventDetail = ({ event, onBack, loadingGallery }) => {
                 <div className="w-5 h-5 border-2 border-accent border-t-transparent rounded-full animate-spin" />
                 <h3 className="text-display text-2xl text-ink">Loading Event Gallery...</h3>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
                 {[1, 2, 3].map((i) => (
-                  <Skeleton key={i} className="w-full h-56" />
+                  <Skeleton key={i} className="w-full h-36 sm:h-56" />
                 ))}
               </div>
             </div>
@@ -758,7 +759,7 @@ const PastEventDetail = ({ event, onBack, loadingGallery }) => {
               <h3 className="text-display text-2xl sm:text-3xl text-center text-ink mb-8">
                 Event Gallery
               </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
                 {event.galleryImages.map((imgSrc, index) => (
                   <div
                     key={index}
@@ -767,7 +768,7 @@ const PastEventDetail = ({ event, onBack, loadingGallery }) => {
                     <img
                       src={imgSrc}
                       alt={`${event.name} gallery image ${index + 1}`}
-                      className="w-full h-56 object-cover hover:scale-105 transition-transform duration-300"
+                      className="w-full h-36 sm:h-56 object-cover hover:scale-105 transition-transform duration-300"
                       loading={index < 3 ? 'eager' : 'lazy'}
                       decoding="async"
                     />
@@ -844,7 +845,7 @@ const MainEventsView = ({
         align="center"
       />
       {pastEvents.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
           {pastEvents.map((event, idx) => (
             <CompactPastEventCard
               key={event.id}
@@ -866,9 +867,9 @@ const MainEventsView = ({
 
 const EventsSkeletonView = () => (
   <div className="relative z-content container-shell">
-    <div className="w-full max-w-4xl mx-auto mb-14 flex items-center justify-center gap-4">
-      <Skeleton className="h-[52px] rounded-full flex-grow" />
-      <Skeleton className="h-[52px] w-36 rounded-full" />
+    <div className="w-full max-w-4xl mx-auto mb-12 sm:mb-14 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4">
+      <Skeleton className="h-[50px] sm:h-[52px] rounded-full flex-grow" />
+      <Skeleton className="h-[46px] sm:h-[52px] w-full sm:w-36 rounded-full" />
     </div>
 
     <SectionHeader eyebrow="UPCOMING · 02" title="Upcoming Events & Workshops" align="center" />
@@ -886,14 +887,14 @@ const EventsSkeletonView = () => (
     </div>
 
     <SectionHeader eyebrow="ARCHIVE · 03" title="Past Events Gallery" align="center" />
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
       {[1, 2, 3, 4].map((i) => (
         <Card key={i} hoverable={false} variant="surface" className="overflow-hidden">
           <Skeleton className="w-full aspect-video rounded-none" />
-          <div className="p-5 space-y-3">
-            <Skeleton className="h-5 w-4/5" />
-            <Skeleton className="h-4 w-1/2" />
-            <Skeleton className="h-9 w-full rounded-full mt-2" />
+          <div className="p-3.5 sm:p-5 space-y-2.5 sm:space-y-3">
+            <Skeleton className="h-4 sm:h-5 w-4/5" />
+            <Skeleton className="h-3.5 sm:h-4 w-1/2" />
+            <Skeleton className="h-8 sm:h-9 w-full rounded-full mt-2" />
           </div>
         </Card>
       ))}
@@ -1065,7 +1066,7 @@ export default function Events() {
       );
     }
     return (
-      <div className="relative z-content container-shell text-center">
+      <div className="relative z-content container-shell text-center pt-10 sm:pt-0">
         <FilterControls
           tempFilters={tempFilters}
           onTempFilterChange={handleTempFilterChange}

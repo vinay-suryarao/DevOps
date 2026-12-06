@@ -70,26 +70,28 @@ const ContactCard = ({ icon, title, text, href, isExternal = false, delay = 0, i
       initial={reducedMotion ? false : { opacity: 0, y: 20 }}
       animate={reducedMotion || isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
       transition={{ duration: 0.4, delay }}
-      className="group relative rounded-card-lg border border-line bg-bg p-6 flex flex-col items-start text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-navy-lg hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      className="group relative rounded-card-lg border border-line bg-bg p-4 sm:p-6 flex flex-row sm:flex-col items-center sm:items-start gap-3.5 sm:gap-0 text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-navy-lg hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
       <span
         aria-hidden="true"
-        className="absolute top-4 right-5 font-display font-extrabold text-sm text-accent/35"
+        className="hidden sm:block absolute top-4 right-5 font-display font-extrabold text-sm text-accent/35"
       >
         {String(index + 1).padStart(2, '0')}
       </span>
-      <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full bg-accent-soft text-accent group-hover:bg-accent group-hover:text-on-accent transition-colors duration-200">
+      <div className="sm:mb-4 inline-flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent group-hover:bg-accent group-hover:text-on-accent transition-colors duration-200">
         {icon}
       </div>
-      <div className="flex items-center justify-between w-full gap-2">
-        <h3 className="text-display text-xl text-ink">{title}</h3>
-        <ArrowUpRight
-          size={16}
-          className="text-ink-muted group-hover:text-accent group-hover:translate-x-0.5 transition-all shrink-0"
-          aria-hidden="true"
-        />
+      <div className="min-w-0 flex-1 w-full">
+        <div className="flex items-center justify-between w-full gap-2">
+          <h3 className="text-display text-lg sm:text-xl text-ink">{title}</h3>
+          <ArrowUpRight
+            size={16}
+            className="text-ink-muted group-hover:text-accent group-hover:translate-x-0.5 transition-all shrink-0"
+            aria-hidden="true"
+          />
+        </div>
+        <p className="text-xs sm:text-sm text-ink-muted mt-0.5 sm:mt-1 break-words">{text}</p>
       </div>
-      <p className="text-sm text-ink-muted mt-1 break-all">{text}</p>
     </MotionA>
   );
 };
@@ -242,7 +244,7 @@ const Connect = () => {
                 <h2 className="text-display text-3xl text-ink">Get In Touch</h2>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-5">
                 <ContactCard
                   index={0}
                   icon={<Mail className="w-6 h-6" />}
@@ -296,7 +298,7 @@ const Connect = () => {
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-5">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-5">
                   <FloatingLabelInput
                     id="firstName"
                     name="firstName"

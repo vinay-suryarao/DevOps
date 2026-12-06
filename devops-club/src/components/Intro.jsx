@@ -165,18 +165,18 @@ const Intro = ({ onComplete }) => {
       className="fixed inset-0 z-intro bg-bg bg-editorial-grid overflow-hidden"
     >
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
-      <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none px-4 text-center">
+      <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none px-5 text-center">
         <img
           ref={logoRef}
           src={logo}
           alt="APSIT DevOps Space Logo"
-          className="w-64 sm:w-80 md:w-[24rem] opacity-0"
+          className="w-48 sm:w-80 md:w-[24rem] opacity-0"
         />
-        <div ref={textRef} className="mt-8 opacity-0">
-          <p className="text-eyebrow text-accent mb-3">
+        <div ref={textRef} className="mt-6 sm:mt-8 opacity-0">
+          <p className="text-eyebrow text-accent text-[10px] sm:text-xs mb-2.5 sm:mb-3">
             A. P. SHAH INSTITUTE OF TECHNOLOGY · DEPT. OF IT
           </p>
-          <h1 className="text-display text-[clamp(2rem,5vw,4rem)] text-ink">
+          <h1 className="text-display text-[clamp(1.85rem,5vw,4rem)] text-ink">
             Welcome to APSIT <em className="text-emphasis">DevOps</em> Club
           </h1>
         </div>

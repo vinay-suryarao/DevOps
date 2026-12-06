@@ -985,65 +985,112 @@ const RegistrationsManager = ({ selectedEventName, onSelectEventName }) => {
           </p>
         </div>
       ) : (
-        <div className="overflow-x-auto border border-line rounded-card">
-          <table className="min-w-full divide-y divide-line text-left text-sm">
-            <thead className="bg-surface text-ink font-body font-semibold text-[11px] uppercase tracking-[0.12em]">
-              <tr>
-                <th className="px-4 py-3">#</th>
-                <th className="px-4 py-3">Student Name</th>
-                <th className="px-4 py-3">Event</th>
-                <th className="px-4 py-3">Contact</th>
-                <th className="px-4 py-3">Moodle ID</th>
-                <th className="px-4 py-3">Branch / Sem / Div</th>
-                <th className="px-4 py-3">Registered At</th>
-                <th className="px-4 py-3 text-right">Action</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-line bg-bg">
-              {filteredRegistrations.map((reg, idx) => (
-                <tr key={reg.id} className="hover:bg-surface/60 transition-colors">
-                  <td className="px-4 py-3 text-ink-muted font-mono text-xs">{idx + 1}</td>
-                  <td className="px-4 py-3 font-semibold text-ink">{reg.fullName}</td>
-                  <td
-                    className="px-4 py-3 text-accent font-medium max-w-xs truncate"
-                    title={reg.eventName}
+        <>
+          {/* Mobile Cards View */}
+          <div className="md:hidden space-y-3">
+            {filteredRegistrations.map((reg, idx) => (
+              <div
+                key={reg.id}
+                className="p-4 rounded-card border border-line bg-surface space-y-2.5"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="font-mono text-[10px] text-ink-muted">
+                      #{idx + 1} · {reg.moodleId}
+                    </p>
+                    <p className="font-semibold text-ink truncate">{reg.fullName}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleDelete(reg)}
+                    title="Delete Registration"
+                    className="p-2 text-ink-muted hover:text-[var(--status-error-ink)] hover:bg-[var(--status-error-bg)] rounded-lg transition-colors shrink-0"
                   >
-                    {reg.eventName}
-                  </td>
-                  <td className="px-4 py-3">
-                    <p className="text-ink">{reg.email}</p>
-                    <p className="text-xs text-ink-muted font-mono">{reg.phone}</p>
-                  </td>
-                  <td className="px-4 py-3 font-mono text-xs font-semibold text-ink">
-                    {reg.moodleId}
-                  </td>
-                  <td className="px-4 py-3">
-                    <Badge variant="soft">
-                      {reg.branch || '—'} · Sem {reg.semester || '—'} · Div {reg.division || '—'}
-                    </Badge>
-                  </td>
-                  <td className="px-4 py-3 text-xs font-mono text-ink-muted whitespace-nowrap">
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+                <p className="text-xs font-semibold text-accent">{reg.eventName}</p>
+                <div className="text-xs text-ink-muted space-y-0.5">
+                  <p className="break-all">{reg.email}</p>
+                  <p className="font-mono">{reg.phone}</p>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <Badge variant="soft">
+                    {reg.branch || '—'} · Sem {reg.semester || '—'} · Div {reg.division || '—'}
+                  </Badge>
+                  <span className="font-mono text-[11px] text-ink-muted">
                     {new Date(reg.createdAt).toLocaleDateString('en-GB', {
                       day: 'numeric',
                       month: 'short',
                       year: 'numeric',
                     })}
-                  </td>
-                  <td className="px-4 py-3 text-right">
-                    <button
-                      type="button"
-                      onClick={() => handleDelete(reg)}
-                      title="Delete Registration"
-                      className="p-1.5 text-ink-muted hover:text-[var(--status-error-ink)] hover:bg-[var(--status-error-bg)] rounded-lg transition-colors"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </td>
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop Table View */}
+          <div className="hidden md:block overflow-x-auto border border-line rounded-card">
+            <table className="min-w-full divide-y divide-line text-left text-sm">
+              <thead className="bg-surface text-ink font-body font-semibold text-[11px] uppercase tracking-[0.12em]">
+                <tr>
+                  <th className="px-4 py-3">#</th>
+                  <th className="px-4 py-3">Student Name</th>
+                  <th className="px-4 py-3">Event</th>
+                  <th className="px-4 py-3">Contact</th>
+                  <th className="px-4 py-3">Moodle ID</th>
+                  <th className="px-4 py-3">Branch / Sem / Div</th>
+                  <th className="px-4 py-3">Registered At</th>
+                  <th className="px-4 py-3 text-right">Action</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody className="divide-y divide-line bg-bg">
+                {filteredRegistrations.map((reg, idx) => (
+                  <tr key={reg.id} className="hover:bg-surface/60 transition-colors">
+                    <td className="px-4 py-3 text-ink-muted font-mono text-xs">{idx + 1}</td>
+                    <td className="px-4 py-3 font-semibold text-ink">{reg.fullName}</td>
+                    <td
+                      className="px-4 py-3 text-accent font-medium max-w-xs truncate"
+                      title={reg.eventName}
+                    >
+                      {reg.eventName}
+                    </td>
+                    <td className="px-4 py-3">
+                      <p className="text-ink">{reg.email}</p>
+                      <p className="text-xs text-ink-muted font-mono">{reg.phone}</p>
+                    </td>
+                    <td className="px-4 py-3 font-mono text-xs font-semibold text-ink">
+                      {reg.moodleId}
+                    </td>
+                    <td className="px-4 py-3">
+                      <Badge variant="soft">
+                        {reg.branch || '—'} · Sem {reg.semester || '—'} · Div {reg.division || '—'}
+                      </Badge>
+                    </td>
+                    <td className="px-4 py-3 text-xs font-mono text-ink-muted whitespace-nowrap">
+                      {new Date(reg.createdAt).toLocaleDateString('en-GB', {
+                        day: 'numeric',
+                        month: 'short',
+                        year: 'numeric',
+                      })}
+                    </td>
+                    <td className="px-4 py-3 text-right">
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(reg)}
+                        title="Delete Registration"
+                        className="p-1.5 text-ink-muted hover:text-[var(--status-error-ink)] hover:bg-[var(--status-error-bg)] rounded-lg transition-colors"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
     </Card>
   );

@@ -207,9 +207,28 @@ const ToolsSlider = () => {
     };
   };
 
+  const activeTool = devopsTools[currentIndex];
+
   return (
-    <div className="w-full relative flex flex-col items-center justify-center py-6">
-      <div className="relative w-full h-[27rem] flex items-center justify-center overflow-hidden">
+    <div className="w-full relative flex flex-col items-center justify-center py-4 sm:py-6">
+      {/* Mobile Single Card View (prevents fixed-height clipping) */}
+      <div className="w-full md:hidden">
+        <Card variant="navy" number={currentIndex + 1} hoverable={false} className="p-6 shadow-navy-lg">
+          <div className="flex items-center gap-4 mb-5">
+            <div className="h-16 w-16 rounded-card bg-bg p-2.5 flex items-center justify-center border border-line shrink-0">
+              <img src={activeTool.logoUrl} alt={`${activeTool.name} logo`} className="h-11 w-auto object-contain" />
+            </div>
+            <div>
+              <p className="text-eyebrow text-[#7FA6FF] mb-1">TOOLING</p>
+              <h4 className="text-display text-2xl text-on-accent">{activeTool.name}</h4>
+            </div>
+          </div>
+          <p className="text-on-accent/90 text-sm leading-relaxed">{activeTool.description}</p>
+        </Card>
+      </div>
+
+      {/* Desktop Coverflow View */}
+      <div className="hidden md:flex relative w-full h-[27rem] items-center justify-center overflow-hidden">
         {devopsTools.map((tool, index) => {
           const isCurrent = index === currentIndex;
           return (
@@ -252,53 +271,81 @@ const ToolsSlider = () => {
         })}
       </div>
 
-      {/* Tool Pills Selector */}
-      <div className="flex flex-wrap justify-center gap-2 mt-4">
-        {devopsTools.map((tool, index) => (
+      {/* Tool Pills & Mobile Prev/Next Selector */}
+      <div className="flex flex-col items-center gap-3 mt-4 w-full">
+        <div className="flex md:hidden items-center justify-between w-full gap-3">
           <button
-            key={tool.name}
             type="button"
-            onClick={() => setCurrentIndex(index)}
-            className={`rounded-full px-3.5 py-1.5 font-body font-semibold text-[11px] uppercase tracking-[0.14em] transition-colors ${
-              index === currentIndex
-                ? 'bg-accent text-on-accent'
-                : 'bg-surface border border-line text-ink-muted hover:text-ink'
-            }`}
+            onClick={() =>
+              setCurrentIndex((prev) => (prev === 0 ? devopsTools.length - 1 : prev - 1))
+            }
+            aria-label="Previous tool"
+            className="inline-flex h-10 px-4 items-center gap-1.5 rounded-full border border-line bg-bg text-xs font-semibold uppercase tracking-[0.12em] text-ink hover:bg-accent hover:text-on-accent transition-colors"
           >
-            {tool.name}
+            <ChevronLeft size={16} /> Prev
           </button>
-        ))}
+          <span className="font-mono text-xs font-semibold text-ink-muted">
+            {String(currentIndex + 1).padStart(2, '0')} / {String(devopsTools.length).padStart(2, '0')}
+          </span>
+          <button
+            type="button"
+            onClick={() =>
+              setCurrentIndex((prev) => (prev === devopsTools.length - 1 ? 0 : prev + 1))
+            }
+            aria-label="Next tool"
+            className="inline-flex h-10 px-4 items-center gap-1.5 rounded-full border border-line bg-bg text-xs font-semibold uppercase tracking-[0.12em] text-ink hover:bg-accent hover:text-on-accent transition-colors"
+          >
+            Next <ChevronRight size={16} />
+          </button>
+        </div>
+
+        <div className="flex flex-wrap justify-center gap-2">
+          {devopsTools.map((tool, index) => (
+            <button
+              key={tool.name}
+              type="button"
+              onClick={() => setCurrentIndex(index)}
+              className={`rounded-full px-3.5 py-1.5 font-body font-semibold text-[11px] uppercase tracking-[0.14em] transition-colors ${
+                index === currentIndex
+                  ? 'bg-accent text-on-accent'
+                  : 'bg-surface border border-line text-ink-muted hover:text-ink'
+              }`}
+            >
+              {tool.name}
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );
 };
 
 const TeamCard = ({ name, designation, photoUrl, index }) => (
-  <Card number={index + 1} className="group p-6 text-center flex flex-col items-center">
-    <div className="w-24 h-24 rounded-full p-1 bg-accent-soft border border-accent/25 overflow-hidden mb-4">
+  <Card number={index + 1} className="group p-3.5 pt-7 sm:p-6 text-center flex flex-col items-center">
+    <div className="w-16 h-16 sm:w-24 sm:h-24 rounded-full p-1 bg-accent-soft border border-accent/25 overflow-hidden mb-3 sm:mb-4">
       <img
         src={photoUrl}
         alt={name}
         className="w-full h-full rounded-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-300"
       />
     </div>
-    <h4 className="text-display text-lg text-ink">{name}</h4>
-    <p className="text-tagline text-xs text-ink-muted mt-1.5 whitespace-pre-line">
+    <h4 className="text-display text-sm sm:text-lg text-ink leading-tight">{name}</h4>
+    <p className="text-tagline text-[11px] sm:text-xs text-ink-muted mt-1.5 whitespace-pre-line">
       {designation}
     </p>
   </Card>
 );
 
 const InternCard = ({ name, photoUrl }) => (
-  <Card className="group h-full w-full p-6 text-center flex flex-col items-center">
-    <div className="relative w-24 h-24 rounded-full p-1 bg-accent-soft border border-accent/25 overflow-hidden mb-4">
+  <Card className="group h-full w-full p-5 sm:p-6 text-center flex flex-col items-center">
+    <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 bg-accent-soft border border-accent/25 overflow-hidden mb-3 sm:mb-4">
       <img
         src={photoUrl}
         alt={name}
         className="w-full h-full rounded-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-300"
       />
     </div>
-    <h4 className="text-display text-lg text-ink mb-3">{name}</h4>
+    <h4 className="text-display text-base sm:text-lg text-ink mb-3">{name}</h4>
     <div className="mt-auto border-t border-line pt-3 w-full">
       <Badge variant="soft">RigelX Infotech Private Limited</Badge>
     </div>
@@ -320,9 +367,9 @@ const InternsMarquee = () => {
 
   return (
     <div className="w-full overflow-hidden relative py-4">
-      <div className="flex w-max animate-marquee hover:pause-animation gap-6">
+      <div className="flex w-max animate-marquee hover:pause-animation gap-4 sm:gap-6">
         {extendedStudentData.map((student, index) => (
-          <div key={`${student.name}-${index}`} className="flex-shrink-0 w-64">
+          <div key={`${student.name}-${index}`} className="flex-shrink-0 w-56 sm:w-64">
             <InternCard name={student.name} photoUrl={student.photoUrl} />
           </div>
         ))}
@@ -415,7 +462,7 @@ const About = () => {
                 The pillars of our leadership, the Student Mentors provide strategic direction and guide the club&apos;s overall vision and activities.
               </p>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-6">
               {mentorsData.map((member, index) => (
                 <TeamCard key={member.name} index={index} {...member} />
               ))}
@@ -423,15 +470,15 @@ const About = () => {
           </div>
 
           {/* Tier 02: Heads */}
-          <div className="mb-16 pt-12 border-t border-line">
-            <div className="text-center max-w-2xl mx-auto mb-10">
+          <div className="mb-14 sm:mb-16 pt-10 sm:pt-12 border-t border-line">
+            <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
               <p className="text-eyebrow text-accent mb-2">TIER · 02</p>
-              <h3 className="text-display text-3xl text-ink mb-3">Heads</h3>
+              <h3 className="text-display text-2xl sm:text-3xl text-ink mb-3">Heads</h3>
               <p className="text-tagline text-sm sm:text-base text-ink-muted">
                 Our Department Heads are the experts at the helm, managing their teams and ensuring the successful execution of all club initiatives within their domain.
               </p>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-6">
               {headsData.map((member, index) => (
                 <TeamCard key={member.name} index={index} {...member} />
               ))}
@@ -439,15 +486,15 @@ const About = () => {
           </div>
 
           {/* Tier 03: Co-heads */}
-          <div className="pt-12 border-t border-line">
-            <div className="text-center max-w-2xl mx-auto mb-10">
+          <div className="pt-10 sm:pt-12 border-t border-line">
+            <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
               <p className="text-eyebrow text-accent mb-2">TIER · 03</p>
-              <h3 className="text-display text-3xl text-ink mb-3">Co-heads</h3>
+              <h3 className="text-display text-2xl sm:text-3xl text-ink mb-3">Co-heads</h3>
               <p className="text-tagline text-sm sm:text-base text-ink-muted">
                 The dynamic force supporting our leaders, the Co-heads are instrumental in day-to-day management, fostering teamwork, and driving departmental projects forward.
               </p>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-6">
               {coHeadsData.map((member, index) => (
                 <TeamCard key={member.name} index={index} {...member} />
               ))}
